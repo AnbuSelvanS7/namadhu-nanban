@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FoodBridge: share surplus food with people nearby</title>
+  <meta name="description" content="Post food you cannot finish. Pick up food that would otherwise be thrown away.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Public+Sans:wght@400;600&display=swap">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="/">FoodBridge</a>
+      <a class="btn btn-accent" href="#share">Share food</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <h1>Cooked too much? Someone nearby is hungry.</h1>
+      <p>Post food you cannot finish, or pick up food that would otherwise be thrown away. No sign-up needed.</p>
+      <p id="stats" class="stats" aria-live="polite">Loading offers...</p>
+    </div>
+  </section>
+
+  <main class="wrap layout">
+    <section class="board" aria-labelledby="board-title">
+      <div class="board-head">
+        <h2 id="board-title">Food available now</h2>
+        <label class="search">
+          <span class="sr-only">Filter by area</span>
+          <input id="area-filter" type="search" placeholder="Filter by area" autocomplete="off">
+        </label>
+      </div>
+
+      <ul id="offers" class="offers"></ul>
+
+      <div id="empty" class="empty" hidden>
+        <p id="empty-text"></p>
+        <a href="#share">Post food you can share</a>
+      </div>
+
+      <section id="pickups" class="pickups" aria-labelledby="pickups-title" hidden>
+        <h2 id="pickups-title">Your pickups</h2>
+        <p class="hint">Saved in this browser only, so you can find the contact again.</p>
+        <ul id="pickup-list" class="pickup-list"></ul>
+      </section>
+    </section>
+
+    <aside id="share" class="share" aria-labelledby="share-title">
+      <h2 id="share-title">Share food</h2>
+      <form id="offer-form" novalidate>
+        <div class="field">
+          <label for="title">What are you sharing?</label>
+          <input id="title" name="title" type="text" maxlength="80" required placeholder="Vegetable biryani">
+        </div>
+        <div class="field">
+          <label for="servings">Servings</label>
+          <input id="servings" name="servings" type="number" min="1" max="500" value="4" required>
+        </div>
+        <div class="field">
+          <label for="area">Area</label>
+          <input id="area" name="area" type="text" maxlength="60" required placeholder="Riverside Colony">
+        </div>
+        <div class="field">
+          <label for="pickup_by">Pick up before</label>
+          <input id="pickup_by" name="pickup_by" type="datetime-local" required>
+        </div>
+        <div class="field">
+          <label for="description">Details (optional)</label>
+          <textarea id="description" name="description" rows="3" maxlength="300" placeholder="Cooked at noon. Contains nuts."></textarea>
+        </div>
+        <div class="field">
+          <label for="contact">Phone or email</label>
+          <input id="contact" name="contact" type="text" maxlength="80" required autocomplete="off">
+          <span class="hint">Shared only with the person who picks this up.</span>
+        </div>
+        <p id="form-error" class="error" role="alert"></p>
+        <button id="submit-offer" class="btn btn-solid btn-wide" type="submit">Post food</button>
+      </form>
+    </aside>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>Share only freshly cooked or sealed food, keep it covered, and meet in a public place. Mention common allergens in the details.</p>
+    </div>
+  </footer>
+
+  <dialog id="claim-dialog" aria-labelledby="claim-title">
+    <form id="claim-form">
+      <h2>Pick up <span id="claim-title"></span></h2>
+      <p>We will show you the contact details right away. Please collect before the time runs out.</p>
+      <div class="field">
+        <label for="claimer-name">Your name (optional)</label>
+        <input id="claimer-name" type="text" maxlength="40" autocomplete="name">
+      </div>
+      <p id="claim-error" class="error" role="alert"></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-ghost" data-close>Cancel</button>
+        <button type="submit" class="btn btn-solid">Get contact details</button>
+      </div>
+    </form>
+    <div id="claim-result" hidden>
+      <h2>It is yours</h2>
+      <p>Contact the giver to arrange pickup:</p>
+      <p id="claim-contact" class="contact"></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-solid" data-close>Done</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
